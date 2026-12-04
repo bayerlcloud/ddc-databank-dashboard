@@ -1,5 +1,8 @@
 const TABS = [
   { id: "overview", label: "Visão Geral", kind: "overview" },
+  { id: "architecture", label: "Arquitetura Proposta", kind: "table", file: "final_campaign_architecture.json",
+    cols: ["grupo","intencao","match","keywords","landing","observacao"], sort: null,
+    desc_text: "Proposta de estrutura: 1 campanha por unidade, grupos de anúncio por tema (STAG), BROAD match + Smart Bidding dentro de cada grupo. Baseado em CPL real, volume/CPC de mercado (DataForSEO) e doutrina oficial do Google (sem SKAG, sem grupo misturado)." },
   { id: "kw5", label: "Keywords (5+ leads)", kind: "table", file: "final_keywords_5plus_leads.json",
     cols: ["keyword","match_type","clicks","impressions","cost","leads","cpl"], sort: "cpl", desc:false,
     desc_text: "224 palavras-chave com mais de 5 leads, somando Alphaville + São Caetano + São Bernardo, exclui Santo André e Performance Max. Últimos 12 meses." },
@@ -57,6 +60,7 @@ let DATA = {};
 
 function fmtVal(v, col){
   if (v === null || v === undefined) return "";
+  if (Array.isArray(v)) return v.join(", ");
   if (typeof v === "number") {
     if (Number.isInteger(v)) return v.toLocaleString("pt-BR");
     return v.toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
