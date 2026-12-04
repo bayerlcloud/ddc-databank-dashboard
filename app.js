@@ -314,4 +314,4 @@ async function renderOverview(main){
 }
 
 buildTabs();
-selectTab("overview");
+selectTab("architecture");
