@@ -1,7 +1,6 @@
 const TABS = [
   { id: "overview", label: "Visão Geral", kind: "overview" },
-  { id: "architecture", label: "Arquitetura Proposta", kind: "table", file: "final_campaign_architecture.json",
-    cols: ["grupo","intencao","match","keywords","landing","observacao"], sort: null,
+  { id: "architecture", label: "Arquitetura Proposta", kind: "architecture", file: "final_campaign_architecture.json",
     desc_text: "Proposta de estrutura: 1 campanha por unidade, grupos de anúncio por tema (STAG), BROAD match + Smart Bidding dentro de cada grupo. Baseado em CPL real, volume/CPC de mercado (DataForSEO) e doutrina oficial do Google (sem SKAG, sem grupo misturado)." },
   { id: "kw5", label: "Keywords (5+ leads)", kind: "table", file: "final_keywords_5plus_leads.json",
     cols: ["keyword","match_type","clicks","impressions","cost","leads","cpl"], sort: "cpl", desc:false,
@@ -60,7 +59,6 @@ let DATA = {};
 
 function fmtVal(v, col){
   if (v === null || v === undefined) return "";
-  if (Array.isArray(v)) return v.join(", ");
   if (typeof v === "number") {
     if (Number.isInteger(v)) return v.toLocaleString("pt-BR");
     return v.toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
@@ -106,6 +104,11 @@ async function selectTab(id){
   if (tab.kind === "negatives") {
     const data = await loadFile(tab.file);
     renderNegatives(main, tab, data);
+    return;
+  }
+  if (tab.kind === "architecture") {
+    const data = await loadFile(tab.file);
+    renderArchitecture(main, tab, data);
     return;
   }
   const data = await loadFile(tab.file);
@@ -224,6 +227,35 @@ async function renderNegatives(main, tab, data){
   });
   main.querySelector("#prevp").onclick = () => { s.page--; renderNegatives(main, tab, data); };
   main.querySelector("#nextp").onclick = () => { s.page++; renderNegatives(main, tab, data); };
+}
+
+function renderArchitecture(main, tab, data){
+  main.innerHTML = `
+    <h2 style="margin:0 0 4px;font-size:16px;">${tab.label}</h2>
+    <div class="desc" style="margin-bottom:16px;">${tab.desc_text || ""}</div>
+    <div class="arch-list">
+      ${data.map((g, i) => `
+        <details class="arch-item" ${i===0 ? "open" : ""}>
+          <summary>
+            <span class="arch-num">${String(i+1).padStart(2,"0")}</span>
+            <span class="arch-title">${g.grupo}</span>
+            <span class="arch-match">${g.match}</span>
+            <span class="arch-count">${g.keywords.length} keywords</span>
+          </summary>
+          <div class="arch-body">
+            <div class="arch-row"><span class="arch-label">Intenção</span><span>${g.intencao}</span></div>
+            <div class="arch-row"><span class="arch-label">Landing page</span><span>${g.landing}</span></div>
+            <div class="arch-row"><span class="arch-label">Observação</span><span>${g.observacao}</span></div>
+            <div class="arch-row"><span class="arch-label">Keywords</span>
+              <ul class="arch-kwlist">
+                ${g.keywords.map(k => `<li>${k}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        </details>
+      `).join("")}
+    </div>
+  `;
 }
 
 async function renderOverview(main){

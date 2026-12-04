@@ -18,7 +18,24 @@
   nav button{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer;transition:.15s;}
   nav button:hover{color:var(--text);border-color:#3a4155;}
   nav button.active{background:var(--accent);color:#06241f;border-color:var(--accent);font-weight:600;}
-  main{padding:20px;max-width:1500px;margin:0 auto;}
+  main{padding:20px;max-width:none;width:100%;margin:0;}
+  .arch-list{display:flex;flex-direction:column;gap:10px;}
+  .arch-item{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .arch-item summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;gap:14px;}
+  .arch-item summary::-webkit-details-marker{display:none;}
+  .arch-item summary::before{content:"▸";color:var(--muted);font-size:13px;transition:transform .15s;flex-shrink:0;}
+  .arch-item[open] summary::before{transform:rotate(90deg);}
+  .arch-num{color:var(--muted);font-size:13px;font-family:"SF Mono",Menlo,Consolas,monospace;flex-shrink:0;}
+  .arch-title{font-size:15px;font-weight:600;flex:1;}
+  .arch-match{background:#1a2b3a;color:var(--accent2);font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;flex-shrink:0;}
+  .arch-count{color:var(--muted);font-size:12px;flex-shrink:0;}
+  .arch-body{padding:0 20px 20px 48px;border-top:1px solid var(--border);}
+  .arch-row{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid #1d2130;align-items:flex-start;}
+  .arch-row:last-child{border-bottom:none;}
+  .arch-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;width:140px;flex-shrink:0;padding-top:2px;}
+  .arch-row span:not(.arch-label){font-size:13.5px;line-height:1.5;}
+  .arch-kwlist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .arch-kwlist li{font-size:13.5px;background:#0c0e13;border:1px solid var(--border);border-radius:6px;padding:7px 12px;font-family:"SF Mono",Menlo,Consolas,monospace;}
   .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px;}
   .panel h2{margin:0 0 4px;font-size:15px;}
   .panel .desc{color:var(--muted);font-size:12px;margin-bottom:12px;}
