@@ -251,6 +251,22 @@ function renderArchitecture(main, tab, data){
                 ${g.keywords.map(k => `<li>${k}</li>`).join("")}
               </ul>
             </div>
+            ${g.pesquisa_regional ? `
+            <div class="arch-row"><span class="arch-label">Pesquisa Regional</span>
+              <div style="width:100%;">
+                <div class="regional-src">${g.pesquisa_regional.fonte}</div>
+                <div class="tablewrap" style="max-height:none;">
+                  <table>
+                    <thead><tr>${g.pesquisa_regional.colunas.map(c => `<th>${c}</th>`).join("")}</tr></thead>
+                    <tbody>
+                      ${g.pesquisa_regional.linhas.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}
+                    </tbody>
+                  </table>
+                </div>
+                ${g.pesquisa_regional.achados ? `<div class="regional-achados">${g.pesquisa_regional.achados}</div>` : ""}
+              </div>
+            </div>
+            ` : ""}
           </div>
         </details>
       `).join("")}
